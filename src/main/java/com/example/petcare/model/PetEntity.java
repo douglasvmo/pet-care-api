@@ -12,7 +12,11 @@ import lombok.*;
 @Table(name = "pets")
 public class PetEntity {
     @Id
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private  String uuid;
 
     @Column(nullable = false)
     private String name;
